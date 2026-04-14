@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fotografia O Alvo | Simulador e Fundamentos</title>
+    <meta name="description" content="Simule no celular as configurações reais de uma câmera: Abertura, Velocidade e ISO.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/images/logo.png" alt="Logo Fotografia O Alvo" class="logo-img">
+            <span>Fotografia O <span class="highlight">Alvo</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#simulador">Simulador</a></li>
+            <li><a href="#fundamentos">Teoria</a></li>
+            <li><a href="#curso" style="color: var(--primary-color);">Curso</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="animate-up">Domine a <span>Luz</span></h1>
+            <p class="animate-up delay-1">Simulador de câmera focado no celular. Ajuste Exposição, Velocidade e ISO e veja o resultado imediatamente.</p>
+            <a href="#simulador" class="btn primary-btn animate-up delay-2">Abrir Simulador <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <!-- Simulator Section Mobile-First -->
+    <section id="simulador" class="simulator-section">
+        <div class="container-fluid">
+            <!-- Resulting Photo / Viewfinder (Sticky top on mobile) -->
+            <div class="result-panel">
+                <div class="viewfinder">
+                    <div id="photo-result" class="photo-render">
+                        <div class="crosshair"></div>
+                        <div id="exposure-meter" class="exposure-meter">
+                            <div class="meter-needle"></div>
+                            <div class="meter-scale">-2 -1 0 +1 +2</div>
+                        </div>
+                    </div>
+                    <!-- CSS Aperture Icon Overlay -->
+                    <div class="aperture-overlay">
+                        <div class="aperture-circle" id="aperture-visual"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls (Bottom) -->
+            <div class="controls-container">
+                <div class="sliders-panel glass-panel">
+                    <h3>Controles da Câmera</h3>
+                    
+                    <!-- Aperture (Abertura) -->
+                    <div class="control-group">
+                        <label for="aperture">
+                            <span><i class="fa-solid fa-aperture"></i> Abertura</span>
+                            <span id="aperture-val" class="value-badge">f/2.8</span>
+                        </label>
+                        <input type="range" id="aperture" min="1.4" max="22" step="0.1" value="2.8">
+                        <div class="slider-info">Abertura da lente. (Luz e Desfoque Fundo)</div>
+                    </div>
+
+                    <!-- Shutter Speed (Velocidade) -->
+                    <div class="control-group">
+                        <label for="shutter">
+                            <span><i class="fa-solid fa-stopwatch"></i> Velocidade</span>
+                            <span id="shutter-val" class="value-badge">1/250s</span>
+                        </label>
+                        <input type="range" id="shutter" min="1" max="1000" step="1" value="250">
+                        <div class="slider-info">Tempo do clique. (Luz e Congelamento)</div>
+                    </div>
+
+                    <!-- ISO -->
+                    <div class="control-group">
+                        <label for="iso">
+                            <span><i class="fa-solid fa-sun"></i> ISO</span>
+                            <span id="iso-val" class="value-badge">400</span>
+                        </label>
+                        <input type="range" id="iso" min="100" max="6400" step="100" value="400">
+                        <div class="slider-info">Sensibilidade Eletrônica. (Luz e Ruído/Granulado)</div>
+                    </div>
+                    
+                    <button id="trigger-shutter" class="btn primary-btn btn-block"><i class="fa-solid fa-camera"></i> FOTOGRAFAR</button>
+                    <!-- Efeito visual branco do flash cobrirá a tela -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fundamentos Section -->
+    <section id="fundamentos" class="educational-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Os 3 Pilares da Fotografia</h2>
+                <p>Material Oficial: <strong>O Alvo Church</strong></p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="edu-card glass-panel">
+                    <div class="card-icon"><i class="fa-solid fa-aperture"></i></div>
+                    <h3>Abertura</h3>
+                    <p>A abertura se refere à quantidade de luz que entra na câmera. Ela é medida em f-stops e afeta a profundidade de campo da imagem. Ou seja, quanto maior a abertura, menor a profundidade de campo e vice-versa.</p>
+                </div>
+                
+                <div class="edu-card glass-panel">
+                    <div class="card-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                    <h3>Velocidade do Obturador</h3>
+                    <p>A velocidade do obturador é responsável por determinar por quanto tempo o obturador da câmera fica aberto. Ela é medida em segundos ou frações de segundos e afeta o movimento na imagem. Ou seja, quanto menor a velocidade do obturador, maior a chance de capturar movimento na imagem.</p>
+                </div>
+                
+                <div class="edu-card glass-panel">
+                    <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>ISO</h3>
+                    <p>O ISO se refere à sensibilidade do sensor da câmera à luz. Ele é medido em números e quanto maior o número, maior a sensibilidade à luz. Porém, a sensibilidade excessiva pode gerar ruídos na imagem.</p>
+                </div>
+            </div>
+
+            <div class="edu-card glass-panel" style="margin-top: 2rem; border-color: var(--primary-color);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;"><i class="fa-solid fa-triangle-exclamation"></i> O Triângulo da Exposição</h3>
+                <p style="margin-bottom: 1rem; color: #ccc;">Com o conhecimento desses três pilares, é possível capturar imagens mais impactantes e expressivas. A partir da compreensão desses conceitos, o fotógrafo pode explorar sua criatividade e produzir imagens incríveis.</p>
+                <p style="margin-bottom: 1rem; color: #ccc;">Eles são chamados de pilares porque com o domínio deles você consegue controlar a quantidade e a qualidade de luz que entra no sensor da sua câmera e criar imagens com diferentes efeitos.</p>
+                <p style="color: #ccc;"><strong>Esses 3 pilares estão relacionados entre si</strong> e formam o que se chama de <em>triângulo da exposição</em>, que é o equilíbrio entre eles para obter a foto desejada. Alterar um deles implica em alterar os outros dois para compensar a mudança de luz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curso Section -->
+    <section id="curso" class="course-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Triângulo da Exposição</h2>
+                <p>Material completo de aprendizagem em slides</p>
+            </div>
+            
+            <div class="course-stack-container">
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/e00988c6-8172-44f8-9055-89a44f438c93_nano.png" alt="Slide 1">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/c2d92e83-b46a-48af-b64d-fe3f1be87c5e_nano.png" alt="Slide 2">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/a7a661fd-7f4e-46be-8f40-d470d67fb305_nano.png" alt="Slide 3">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/77af09a4-0fa1-4521-beaf-fbebda887e79_nano.png" alt="Slide 4">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/15e8b8d1-2b0d-48b8-a67b-e1e478087311_nano.png" alt="Slide 5">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/62feeb18-a2e7-451f-bca3-db17e994c943_nano.png" alt="Slide 6">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/c23ed7eb-cb89-4d93-9af9-7a6a0107720f_nano.png" alt="Slide 7">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/c0e7fd0b-f14e-433d-a0a9-81ee9f984c62_nano.png" alt="Slide 8">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/e07b85cd-2f0b-40cd-a6eb-8bf028f3ebfc_nano.png" alt="Slide 9">
+                </div>
+                <div class="course-slide">
+                    <img src="https://picture-search.skywork.ai/aippt/image/sheet/df872e7d-d174-4fc0-968d-f1c78a596607_nano.png" alt="Slide 10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Fotografia O Alvo - Design Mobile First.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <div id="flash-overlay"></div>
+</body>
+</html>
